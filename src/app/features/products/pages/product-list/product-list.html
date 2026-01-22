@@ -1,0 +1,44 @@
+<div class="container">
+  <div class="toolbar">
+    <input
+      type="text"
+      class="search-input"
+      placeholder="Search..."
+      [value]="searchTerm()"
+      (input)="onSearchChange($event)"
+    />
+    <button class="btn-add" routerLink="/products/add" type="button">
+      Agregar
+    </button>
+  </div>
+
+  @if (isLoading()) {
+    <app-skeleton [rows]="pageSize()"></app-skeleton>
+  }
+
+  @if (!isLoading()) {
+    <app-data-table
+      [columns]="columns"
+      [data]="filteredProducts()"
+      [actions]="actions"
+      [showImage]="true"
+      [imageKey]="'logo'"
+      [emptyMessage]="'No se encontraron productos'"
+      (actionSelected)="handleTableAction($event)"
+    ></app-data-table>
+
+    <app-pagination
+      [totalResults]="filteredProducts().length"
+      [pageSize]="pageSize()"
+      [pageSizes]="[5, 10, 20]"
+      (pageSizeChange)="onPageSizeChange($event)"
+    ></app-pagination>
+  }
+
+  <app-modal
+    [isOpen]="showDeleteModal()"
+    [message]="'¿Estás seguro de eliminar el producto ' + (productToDelete()?.name || '') + '?'"
+    (confirmed)="confirmDelete()"
+    (cancelled)="cancelDelete()"
+  ></app-modal>
+</div>

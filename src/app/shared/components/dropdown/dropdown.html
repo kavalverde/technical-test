@@ -1,0 +1,10 @@
+<div class="dropdown-container">
+  <button 
+    #dropdownBtn
+    (click)="toggle()" 
+    class="dropdown-btn"
+    [class.active]="isOpen()"
+  >
+    {{ label }}
+  </button>
+</div>

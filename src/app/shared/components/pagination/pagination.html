@@ -1,0 +1,11 @@
+<div class="pagination-container">
+  <div class="results-count">
+    {{ totalResults }} {{ totalResults === 1 ? 'Resultado' : 'Resultados' }}
+  </div>
+
+  <select class="page-size-selector" [value]="pageSize" (change)="onPageSizeChange($event)">
+    @for (size of pageSizes; track size) {
+    <option [value]="size">{{ size }}</option>
+    }
+  </select>
+</div>

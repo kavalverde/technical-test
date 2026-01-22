@@ -1,0 +1,81 @@
+<div class="responsive-table">
+  <div class="table-container">
+    <div class="table-content">
+      <div class="table-wrapper">
+        <div class="table-header">
+          @if (showImage) {
+          <div class="table-cell cell-image">Logo</div>
+          } @for (column of columns; track column.key) {
+          <div
+            class="table-cell"
+            [class]="getCellClass(column)"
+            [class.cell-nowrap]="column.nowrap"
+            [class.cell-center]="column.align === 'center'"
+            [class.cell-right]="column.align === 'right'"
+          >
+            {{ column.label }}
+            @if (column.tooltip) {
+            <span class="tooltip-icon" [title]="column.tooltip">ⓘ</span>
+            }
+          </div>
+          } @if (actions.length > 0) {
+          <div class="table-cell cell-actions"></div>
+          }
+        </div>
+
+        @if (data.length > 0) { @for (row of data; track trackByFn ? trackByFn($index, row) :
+        $index) {
+        <div
+          class="table-row"
+          [class.row-selected]="isRowSelected && isRowSelected(row)"
+          [class.row-disabled]="isRowDisabled && isRowDisabled(row)"
+          (click)="onRowClick(row)"
+        >
+          @if (showImage) {
+          <div class="table-cell cell-image">
+            @if (getImageUrl(row)) {
+            <div class="image-avatar">
+              <img
+                [src]="getImageUrl(row)"
+                [alt]="getImageAlt(row)"
+                (error)="onImageError($event)"
+              />
+            </div>
+            } @else {
+            <div class="image-placeholder">
+              {{ getImagePlaceholder(row) }}
+            </div>
+            }
+          </div>
+          } @for (column of columns; track column.key) {
+          <div
+            class="table-cell"
+            [class]="getCellClass(column)"
+            [class.cell-nowrap]="column.nowrap"
+            [class.cell-center]="column.align === 'center'"
+            [class.cell-right]="column.align === 'right'"
+            [title]="getCellTitle(row, column)"
+          >
+            {{ getCellValue(row, column) }}
+          </div>
+          } @if (actions.length > 0) {
+          <div class="table-cell cell-actions">
+            <app-dropdown
+              [label]="'⋮'"
+              [options]="getRowActions(row)"
+              (selectOption)="handleAction($event, row)"
+            ></app-dropdown>
+          </div>
+          }
+        </div>
+        } }
+      </div>
+    </div>
+  </div>
+
+  @if (data.length === 0) {
+  <div class="empty-state">
+    <p>{{ emptyMessage }}</p>
+  </div>
+  }
+</div>

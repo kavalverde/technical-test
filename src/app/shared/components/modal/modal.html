@@ -1,0 +1,18 @@
+@if (isOpen) {
+  <div class="modal-overlay" (click)="onOverlayClick()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <p class="modal-message">{{ message }}</p>
+
+      <div class="modal-actions">
+        @if (type === 'confirm') {
+          <button class="btn btn-secondary" (click)="onCancel()" type="button">
+            {{ cancelText }}
+          </button>
+        }
+        <button class="btn btn-primary" (click)="onConfirm()" type="button">
+          {{ confirmText }}
+        </button>
+      </div>
+    </div>
+  </div>
+}
